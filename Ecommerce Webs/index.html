@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Home_Swapthrough</title>
+    <link rel='stylesheet' href=' '>
+</head>
+<style>
+    /* HERO SECTION */
+.hero{
+    height:100vh;
+    width:100%;
+    background:url('background.jpg')
+               center center/cover no-repeat;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Dark Overlay */
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.65);
+}
+
+/* Animation Container */
+.animation-container{
+    position:relative;
+    width:900px;
+    height:300px;
+    z-index:2;
+}
+
+/* Initial Words */
+.word{
+    position:absolute;
+    top:50px;
+    font-size:72px;
+    font-weight:800;
+    color:#964B00;
+    text-transform:capitalize;
+}
+
+.through{
+    left:0;
+    animation:moveThrough 2s ease-in-out forwards;
+}
+
+.swap{
+    right:0;
+    animation:moveSwap 2s ease-in-out forwards;
+}
+
+/* Final Content */
+.hero-content{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    opacity:0;
+    animation:showContent 1s ease forwards;
+    animation-delay:3s;
+}
+
+.logo{
+    font-size:90px;
+    font-weight:900;
+    color:#fff;
+    margin-bottom:20px;
+    letter-spacing:-3px;
+}
+
+.logo span{
+    color:#964B00;
+}
+
+.tagline{
+    font-size:22px;
+    color:#ddd;
+    max-width:800px;
+    line-height:1.6;
+    margin:0 auto 40px;
+}
+
+/* Button */
+.shop-btn{
+    display:inline-block;
+    padding:18px 55px;
+    background:#964B00;
+    color:#fff;
+    text-decoration:none;
+    border-radius:50px;
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:2px;
+    transition:.3s ease;
+}
+
+.shop-btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 30px rgba(15, 5, 0, 0.45);
+}
+
+/* Animations */
+@keyframes moveThrough{
+    0%{
+        left:0;
+        opacity:1;
+    }
+    70%{
+        left:600px;
+        opacity:1;
+    }
+    100%{
+        left:600px;
+        opacity:0;
+    }
+}
+
+@keyframes moveSwap{
+    0%{
+        right:0;
+        opacity:1;
+    }
+    70%{
+        right:600px;
+        opacity:1;
+    }
+    100%{
+        right:600px;
+        opacity:0;
+    }
+}
+
+@keyframes showContent{
+    from{
+        opacity:0;
+        transform:translate(-50%,-40%);
+    }
+    to{
+        opacity:1;
+        transform:translate(-50%,-50%);
+    }
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+    .word{
+        font-size:42px;
+    }
+
+    .logo{
+        font-size:48px;
+    }
+
+    .tagline{
+        font-size:16px;
+        padding:0 20px;
+    }
+    .animation-container{
+        width:100%;
+    }
+
+    @keyframes moveThrough{
+        70%,100%{
+            left:220px;
+            opacity:0;
+        }
+    }
+
+    @keyframes moveSwap{
+        70%,100%{
+            right:220px;
+            opacity:0;
+        }
+    }
+}
+ 
+</style>
+<style>
+    /* navbar */
+    .navbar
+    {
+        background:#964B00;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding:15px 50px;
+        box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    }
+     .logo1{
+        font-size:28px;
+        font-weight:bold;
+        color:#fafafa;
+    }
+
+  .nav-links{
+        list-style:none;
+        display:flex;
+        gap:30px;
+    }
+
+.nav-links a {
+    text-decoration: none;
+    color: #fffefd;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    }
+    .nav-links a:hover{
+       transform: scale(1.1);
+    color: #060606;
+    background: slategray;
+    text-shadow: 0px 0px 8px rgba(150, 75, 0, 0.4);
+    }
+
+    @media(max-width:768px){
+        .navbar{
+            flex-direction:column;
+            gap:15px;
+        }
+
+        .nav-links{
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:15px;
+        }
+    }
+.topsell{
+    padding-top: 60px;
+    padding-bottom: 0%;
+    background-color:#a7692a;
+}
+.topsell1{
+    padding-top: 0px;
+    padding-bottom: 40px;
+    background-color:#a7692a;
+}
+    
+</style>
+<style>
+    .products-section1{
+    background-color: #a7692a;
+    padding-right: 30px;
+    display:flex;
+    gap:50px;
+    align-items:center;
+    max-width:1400px;
+    width:100%;
+}
+
+/* Left Side Title */
+.side-title{
+    writing-mode:vertical-rl;
+    transform:rotate(180deg);
+    font-family:'Cinzel',serif;
+    font-size:3rem;
+    font-weight:700;
+    letter-spacing:8px;
+    color:#f6f7fa;
+    text-shadow:3px 3px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Product Grid */
+.products-grid{
+    flex:1;
+    padding-bottom: 30px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+/* Product Card */
+.product-card{
+    background:white;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:all .4s ease;
+    position:relative;
+}
+
+.product-card:hover{
+    transform:translateY(-12px) scale(1.03);
+    box-shadow:0 20px 40px rgba(0,0,0,0.15);
+}
+
+.product-card img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+    transition:0.5s;
+}
+
+.product-card:hover img{
+    transform:scale(1.08);
+}
+
+.product-info{
+    padding:20px;
+}
+
+.product-info h3{
+    color:#0d1b52;
+    margin-bottom:10px;
+    font-size:1.3rem;
+}
+
+.product-info p{
+    color:#666;
+    font-size:0.95rem;
+    line-height:1.5;
+}
+
+.price{
+    display:block;
+    margin-top:15px;
+    font-size:1.2rem;
+    font-weight:600;
+    color:#1a73e8;
+}
+
+/* Animated Glow */
+.product-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:24px;
+    padding:2px;
+    background:linear-gradient(
+        135deg,
+        transparent,
+        rgba(26,115,232,.5),
+        transparent
+    );
+    opacity:0;
+    transition:.4s;
+}
+
+.product-card:hover::before{
+    opacity:1;
+}
+
+/* Responsive */
+@media(max-width:992px){
+    .products-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .products-section{
+        flex-direction:column;
+    }
+
+    .side-title{
+        writing-mode:horizontal-tb;
+        transform:none;
+        margin-bottom:20px;
+    }
+}
+
+@media(max-width:600px){
+    .products-grid{
+        grid-template-columns:1fr;
+    }
+
+    .side-title{
+        font-size:2rem;
+        letter-spacing:4px;
+    }
+}
+.footer{
+    background:#964B00;
+    color:#fff;
+    min-height:30vh;
+    width:100%;
+    padding-top:40px;
+    box-shadow:0 -5px 20px rgba(0,0,0,0.15);
+}
+
+.footer-container{
+    max-width:1400px;
+    margin:auto;
+    padding:0 40px;
+    display:grid;
+    grid-template-columns:1.2fr 1fr 1fr 1.5fr;
+    gap:40px;
+}
+
+.footer-column h3{
+    font-size:1.4rem;
+    margin-bottom:20px;
+    position:relative;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+.footer-column h3::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-8px;
+    width:50px;
+    height:3px;
+    background:#ffd699;
+    border-radius:5px;
+}
+
+.footer-column p{
+    margin-bottom:12px;
+    line-height:1.7;
+    color:#f8e8d5;
+}
+
+.footer-column ul{
+    list-style:none;
+}
+
+.footer-column ul li{
+    margin-bottom:12px;
+}
+
+.footer-column ul li a{
+    text-decoration:none;
+    color:#f8e8d5;
+    transition:0.3s ease;
+}
+
+.footer-column ul li a:hover{
+    color:white;
+    padding-left:8px;
+}
+
+.map-column iframe{
+    width:100%;
+    height:220px;
+    border:none;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+.footer-bottom{
+    margin-top:35px;
+    text-align:center;
+    padding:18px;
+    background:#7a3d00;
+    color:#f3e4d2;
+    font-size:0.95rem;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:1100px){
+    .footer-container{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:768px){
+
+    .footer{
+        min-height:auto;
+    }
+
+    .footer-container{
+        grid-template-columns:1fr;
+        padding:0 25px;
+        gap:35px;
+    }
+
+    .map-column iframe{
+        height:250px;
+    }
+
+    .footer-column h3{
+        font-size:1.2rem;
+    }
+}
+
+/* LOGINBUTTON */
+.button-container{
+    padding-left: 150px;
+    display:flex;
+    gap:20px;
+}
+
+.btn{
+    position:relative;
+    padding:16px 40px;
+    border:none;
+    border-radius:50px;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    overflow:hidden;
+    transition:all 0.4s ease;
+    letter-spacing:0.5px;
+}
+
+/* LOGIN BUTTON */
+.login-btn{
+   display:inline-block;
+    padding:18px 55px;
+    background:#fff;
+    color:#964B00;
+    text-decoration:none;
+    border-radius:50px;
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:2px;
+    transition:.3s ease;
+}
+
+.login-btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 25px rgba(150,75,0,0.25);
+    background:#964B00;
+    color:#fff;
+}
+
+/* SIGNUP BUTTON */
+.signup-btn{
+    display:inline-block;
+    padding:18px 55px;
+    background:#964B00;
+    color:#fff;
+    text-decoration:none;
+    border-radius:50px;
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:2px;
+    transition:.3s ease;
+}
+
+.signup-btn:hover{
+    transform:translateY(-4px);
+    background:#fff ;
+    color: #964B00;
+    box-shadow:0 10px 25px rgba(150,75,0,0.35);
+}
+
+/* SHINE EFFECT */
+.btn::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:60%;
+    height:100%;
+    background:linear-gradient(120deg,transparent)
+}
+       
+
+</style>
+<body>
+<!-- navigationbar -->
+ <nav class="navbar">
+    <div class="logo1">SwapThrough</div>
+
+    <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">Blogs</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="Aboutus.html">About Us</a></li>
+        <li><a href="#">Contact Us</a></li>
+    </ul>
+</nav>
+    <!-- sec1 -->
+     
+<section class="hero">
+    <div class="animation-container">
+
+        <!-- Initial Animation -->
+        <div class="word through">Through</div>
+        <div class="word swap">Swap</div>
+
+        <!-- Final Hero Content -->
+        <div class="hero-content">
+            <h1 class="logo">
+                <span>Swap</span>Through
+            </h1>
+
+            <p class="tagline">
+                Connecting India's craftsmanship to global markets with reliability
+            </p>
+
+           <div class="button-container" align="center">
+    <button class="btn login-btn">Login</button>
+    <a href="ST_Signup.html"><button class="btn signup-btn">Sign Up</button></a>
+.    </div>
+        </div>
+    </div>
+    <br/>
+
+</section>
+<!-- sec2 -->
+ <div align="center" class="topsell">
+    <img style="height: 200px; width: 200px;" src="logo1.png"></img>
+        <h1  style="font-family: Lucida Handwriting, cursive; font-size:50px;">WELCOME TO SWAPTHROUGH IMPEX</h1>
+    </div>
+    
+<section class="product-section">
+    <div class="slider" id="slider">
+
+        <div class="product">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL6KNyslgg--3ucNgow95jgkRFOQsAsNCIRkuljEan9g&s=10" alt="">
+            <div class="product-info">
+                <h3>Handmade From Bamboo - Miniature Grinder Toy</h3>
+                
+            </div>
+        </div>
+        <div class="product">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB0lBp6e3jdMjNo7jl3_53GKuFJNxafunJZ6bKTKG86g&s=10" alt="">
+            <div class="product-info">
+                <h3>Kisan Set Red Blue| Toy for Kids | Handmade Toys | Wooden Toys</h3>
+                
+            </div>
+        </div>
+        <div class="product">
+            <img src="https://i.etsystatic.com/33699266/r/il/9b3e53/4267486493/il_1080xN.4267486493_7u7i.jpg" alt="">
+            <div class="product-info">
+                <h3>Floral Daisy Garden Jute Bag, Hand Embroidered Bag</h3>
+                
+            </div>
+        </div>
+        <div class="product">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHQ-n1Lapkx0W8GKJVuSeS6I0V_vCzs1pGeNUztiXNDw&s=10" alt="">
+            <div class="product-info">
+                <h3>Handmade Leather wallet | Card holder</h3>
+                
+            </div>
+        </div>
+        <div class="product">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdTGTknAsvUTzwXnrx8T-w9GO3iBbEbRmudUW7abKMKQ&s=10" alt="">
+            <div class="product-info">
+                <h3>AvioniHome Birchwood Collection : Modern Jute</h3>
+                
+            </div>
+        </div>
+        <div class="product">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsOVumtjcvUJDjMmibKdD5m-BrQ0zyH-NlwRacxBjgAQ&s=10" alt="">
+            <div class="product-info">
+                <h3>Medium Tote Handbag for Women in Classic Tan: Lilly</h3>
+            </div>
+        </div>
+        <div class="product">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfR8mXCDAcUfZeYDUznnBTFHS9U16MCdFchHVrDt_X-g&s=10" alt="">
+            <div class="product-info">
+                <h3>Gents Handmade Sweater Hand Knit Sweaters, Hand Knitted</h3>
+                
+            </div>
+        </div>
+        <div class="product">
+            <img src="https://theblackcoffee.in/cdn/shop/files/mediumA.jpg?v=1762253172" alt="">
+            <div class="product-info">
+                <h3>The Black Coffee – Medium Roast Coffee Beans from Kerala</h3>
+            </div>
+        </div>
+        <div class="product">
+            <img src="https://imagescdn.jaypore.com/img/app/product/4/40088356-22227560.jpg?w=500&auto=format" alt="">
+            <div class="product-info">
+                <h3>Handmade Jute Jaypore Women Straight Fit Trousers</h3>
+                
+            </div>
+        </div>
+    </div>
+</section>
+<div align="center" class="topsell1">
+        <h5  style="font-family: Lucida Handwriting, cursive; font-size:30px;">Connecting Industries With Reliable Global Supply </h5>
+</br>
+        <p>Swapthrough Impex Pvt. Ltd.&nbsp;is a Bengaluru-based export company founded with a clear vision: to introduce the richness of India’s handcrafted and natural products to global markets with transparency, care, and consistency. As a growing enterprise, we work closely with skilled artisans, weavers, small manufacteres etc...</p>
+    </div>
+<div align="center"  style="background-color: #a7692a;">
+    <h1 style="font-family: chiller; font-size: 70px;">WHY CHOOSE SWAPTHROUGH</h1>
+</div>
+<div style="height: 180px; width: 100%; background-color: #a7692a;" class="container">
+  <div class="faq">
+    <div class="item">
+      <div class="question">Authentic And Ethnicity Sourced Products</div>
+      <div class="answer">
+        We collaborate with verified artisans, manufacturers, and farms to ensure every product is responsibly made and true to Indian craftsmanship.
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="question">Umcompromised Quality Standards</div>
+      <div class="answer">
+       Each item undergoes thorough inspection and quality checks, meeting international specifications for reliability and consistency
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="question">Comphrehensive Export Support</div>
+      <div class="answer">
+        From sourcing and customization to packaging and logistics, we offer complete end-to-end export solutions tailored to your business needs
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="question">Diverse Product Portfolio</div>
+      <div class="answer">
+        Access a wide range of handcrafted, natural, and sustainably produced items — all from a single trusted export partner
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- products -->
+ <div class="products-section1">
+
+    <div class="side-title">
+        OUR PRODUCTS
+    </div>
+
+    <div class="products-grid">
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-XLSldHWAQv1acapbxnZz87ypMRr4XUXXsyKrougcLw&s=10" alt="">
+            <div class="product-info">
+                <h3>Jute Products</h3>
+                <p>Our jute collection captures the essence of eco-friendly, durable, and versatile craftsmanship.</p>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJbUAvONrFvW3CgAoibi6V6_yDDw5B3bQl_bu10WU8xN2moxtA" alt="">
+            <div class="product-info">
+                <h3>Leather Products</h3>
+                <p>Our leather portfolio represents a fusion of traditional Indian leather-craft and modern finishing standards </p>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzqoohiL-ocey6Wv7j9YvgXnDtcXfW--mSB5VcDLtQfg&s=10" alt="">
+            <div class="product-info">
+                <h3>Carpet And Ruggs</h3>
+                <p>India’s handmade carpets enjoy strong global demand — and we bring that heritage directly to you. </p>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3ec08rsNWgpv6EhT2mLej48Z000fjKXopU39YRofF_w&s=10" alt="">
+            <div class="product-info">
+                <h3>Toys And Handicrafts</h3>
+                <p>Our Toys & Handicrafts portfolio celebrates India’s vast craftsmanship — blending traditional techniques with creative design. </p>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs1IZYNUzoVlC17DI0vFqXTBse_uc3yJBbZv8ZhY0AGw&s=10" alt="">
+            <div class="product-info">
+                <h3>Textiles</h3>
+                <p>Our textile offerings are rooted in India’s rich weaving and fabric-making heritage, combining traditional craft with modern finishing.</p>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYhoqZ9s8o6l4uT3zQzWm1UnueO1uApXvWur8jd9PoSw&s=10" alt="">
+            <div class="product-info">
+                <h3>Coffee Beans</h3>
+                <p>With India’s rich coffee heritage and growing global demand for specialty and bulk coffee beans.</p>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+<div style="padding-top: 20px;">
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- Contact Us -->
+        <div class="footer-column">
+            <h3>Contact Us</h3>
+            <p>📍 
+
+No. 69/458/69, 10th Floor, RMZ Latitude, Bellary Road, Hebbal — Near Godrej Apartments, Bengaluru 560024, Karnataka, India.
+</p>
+            <p>📞 +91 6366177997</p>
+            <p>✉ Support@swapthrough.com</p>
+            <p>🕒 Mon - Sat: 9:00 AM - 6:00 PM</p>
+        </div>
+
+        <!-- Information -->
+        <div class="footer-column">
+            <h3>Information</h3>
+            <ul>
+                <li><a href="Aboutus.html">About Us</a></li>
+                <li><a href="#">Testimonials</a></li>
+                <li><a href="#">Gallery</a></li>
+                <li><a href="#">Our Team</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+            </ul>
+        </div>
+
+        <!-- Products -->
+        <div class="footer-column">
+            <h3>Products</h3>
+            <ul>
+                <li><a href="#">Jute Produts</a></li>
+                <li><a href="#">Leather Products</a></li>
+                <li><a href="#">Wooden Toys</a></li>
+                <li><a href="#">Carprts And Ruggs</a></li>
+                <li><a href="#">Textiles</a></li>
+            </ul>
+        </div>
+
+        <!-- Map -->
+        <div class="footer-column map-column">
+            <h3>Our Location</h3>
+            <iframe
+                src="https://maps.google.com/maps?q=Bangalore&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        Copyright © 2025 Swapthrough Impex All Rights Reserved | Website Design & Developed by Preetam N
+    </div>
+
+</footer>
+</div>
+</body>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: Arial, sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+.section1{
+height:150vh;
+background: url('background.jpg') center center / cover no-repeat;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:rgb(154, 143, 19);
+
+}
+/* section2slider */
+.product-section{
+    padding-top: 0%;
+    width:100%;
+    height:110vh; /* 100% viewport height */
+    overflow:hidden;
+    position:relative;
+    background:#a7692a;
+    display:flex;
+    align-items:center;
+}
+
+.slider{
+    display:flex;
+    width:max-content;
+    transition:transform 0.8s ease-in-out;
+}
+
+.product{
+    width:33.333vw;
+    height:90vh;
+    margin:0 10px;
+    border-radius:20px;
+    overflow:hidden;
+    background:#f8f7f7;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+    flex-shrink:0;
+}
+
+.product img{
+    width:100%;
+    height:90%;
+    object-fit:cover;
+}
+
+.product-info{
+    padding:2px;
+    text-align:center;
+}
+
+.product-info h3{
+    margin-bottom:10px;
+    color:#222;
+}
+
+.product-info p{
+    color:#666;
+}
+
+/* WHYUS */
+.container {
+    display: flex;
+    min-height: 60vh;
+    padding-bottom: 0%;
+    width: 100%;
+    padding: 20px;
+    gap: 20px;
+  }
+
+  /* LEFT SIDE */
+  .faq {
+    width: 150%;
+    align-items: center;
+    padding-left: 170px;
+    
+  }
+
+  .item {
+    background: #f9f3f3;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    width: 80%;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(237, 235, 235, 0.08);
+  }
+
+  .question {
+    padding: 15px 18px;
+    cursor: pointer;
+    font-weight: bold;
+    background:#a7692a ;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s;
+  }
+
+  .question:hover {
+    background: #f0f0f0;
+  }
+
+  .question::after {
+    content: "+";
+    font-size: 18px;
+    transition: transform 0.3s;
+  }
+
+  .item.active .question::after {
+    content: "−";
+  }
+
+  .answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    padding: 0 18px;
+    background: #fafafa;
+    color: #333;
+  }
+
+  .item.active .answer {
+    padding: 12px 18px 18px;
+    max-height: 200px; /* enough for text */
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .container {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .faq {
+      max-width: 100%;
+    }
+  }
+
+
+</style>
+<script>
+const slider = document.getElementById('slider');
+const cards = document.querySelectorAll('.product');
+
+let currentIndex = 0;
+const visibleCards = 3;
+
+function slideProducts() {
+    currentIndex++;
+
+    if (currentIndex > cards.length - visibleCards) {
+        currentIndex = 0;
+    }
+
+    const cardWidth = cards[0].offsetWidth + 20; // includes margins
+    slider.style.transform =
+        `translateX(-${currentIndex * cardWidth}px)`;
+}
+
+setInterval(slideProducts, 3000);
+</script>
+<script>
+  const items = document.querySelectorAll(".item");
+
+  items.forEach(item => {
+    item.querySelector(".question").addEventListener("click", () => {
+      
+      // close others (optional accordion behavior)
+      items.forEach(i => {
+        if (i !== item) i.classList.remove("active");
+      });
+
+      // toggle current
+      item.classList.toggle("active");
+    });
+  });
+</script>
+</html>
